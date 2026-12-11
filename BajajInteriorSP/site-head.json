@@ -1,0 +1,5 @@
+{
+  "analytics": "<!-- Google Analytics (GA4) -->\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-SVVMGNGSEP\"></script>\n<script>\nwindow.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());\ngtag('config', 'G-SVVMGNGSEP');\n</script>\n",
+  "homeVerification": "<meta name=\"google-site-verification\" content=\"GVYljE9G0-cRZFlYEhnCOZ8nnlV9-N6eejlo-bhCGI8\" />\n",
+  "inlineHash": "sha256-ubg70k7++7NsmaeYpT6bD9SKttp9yHLfpfs81sayUDc="
+}

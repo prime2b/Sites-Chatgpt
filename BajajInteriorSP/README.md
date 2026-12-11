@@ -1,5 +1,9 @@
 # Bajaj InteriorSP
 
+## Google Analytics e verificação — 11/12/2026
+
+`site-head.json` concentra o trecho aprovado de GA4 (`G-SVVMGNGSEP`) e a verificação do Google exclusiva da home. O gerador estático e os templates de Blog, Ofertas, Seminovas e conteúdos publicados incluem o GA4 no início do `<head>`. O painel e as prévias administrativas não recebem a tag. Conteúdos publicados pelo CMS permitem o bootstrap exato por hash CSP, sem alterar a política das áreas administrativas. A seção de mensuração da página de privacidade informa o uso de GA4.
+
 ## Domínio principal e redirecionamentos — 11/12/2026
 
 O destino dos domínios secundários é `https://bajajinteriorsp.com.br`. As 30 regras em `netlify.toml` cobrem HTTP/HTTPS, apex/www dos sete domínios informados e o subdomínio Netlify, com `301`, `force = true`, `/:splat` e repasse automático da consulta. `lib/netlify-domains.mjs` mantém a lista exata de hosts; `bajaj-backend` redireciona antes de consultar o segredo, validar a origem ou encaminhar requisições. Os dois hosts principais e os URLs de preview não são redirecionados por essa regra.

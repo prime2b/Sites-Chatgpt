@@ -31,9 +31,9 @@ for p in files:
    if u.fragment and target.suffix=='.html':assert u.fragment in Doc(target.read_text()).ids,(p,v)
   if tag=='label':assert a.get('for') in d.ids,(p,a)
   if 'aria-controls'in a:assert a['aria-controls'] in d.ids,(p,a)
- # No form collecting sensitive data and no third-party measurement scripts.
+ # No form collecting sensitive data; only the explicitly approved GA4 script.
  assert not re.search(r'name="(?:cpf|documento|cnh|email|telefone)"',s,re.I)
- assert not re.search(r'<script[^>]+src="https?://',s)
+ assert all(src=='https://www.googletagmanager.com/gtag/js?id=G-SVVMGNGSEP' for src in re.findall(r'<script[^>]+src="(https?://[^"]+)"',s))
  for tag,a in d.tags:
   if tag=='a' and a.get('target')=='_blank':assert 'noopener'in a.get('rel',''),a
  # Structured data is parseable and prices centralized.

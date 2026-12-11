@@ -1,3 +1,4 @@
+import {analyticsPolicy} from './site-head.mjs';
 import {ensureStockDemos} from './stock-demo-server.mjs';
 import { KINDS,CmsError,fail,permission,guardMutation,validateDraft,assertPublishable,mediaIds,inspectUpload,contentUrl,renderContent,escapeHtml,slugify } from './cms-domain.mjs';
 import { adminShell,accessPage } from './cms-view.mjs';
@@ -18,7 +19,7 @@ const one=(env,sql,...args)=>stmt(env,sql,...args).first();
 const all=async(env,sql,...args)=>(await stmt(env,sql,...args).all()).results;
 const secure={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','X-Robots-Tag':'noindex, nofollow'};
 function response(data,status=200,extra={}) {return new Response(JSON.stringify(data),{status,headers:{...secure,'Content-Type':'application/json; charset=utf-8',...extra}});}
-function html(body,status=200) {return new Response(body,{status,headers:{...secure,'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://chatgpt.com"}});}
+function html(body,status=200,analytics=false) {const policy="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://chatgpt.com";return new Response(body,{status,headers:{...secure,'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':analytics?analyticsPolicy(policy):policy}});}
 async function json(request) {
   if(Number(request.headers.get('Content-Length')||0)>100000) fail(413,'Conteúdo muito grande.');
   const text=await request.text();if(text.length>100000)fail(413,'Conteúdo muito grande.');
@@ -194,7 +195,7 @@ export async function handleCMS(request,env) {
       if(!row)return html(accessPage({title:'Conteúdo indisponível',message:'Este conteúdo não está publicado. Você pode continuar navegando pelo site.',showLogin:false}),404);
       if(kind==='blog')return new Response(null,{status:301,headers:{Location:'/blog/'+row.slug+'/'}});
       const draft=JSON.parse(row.published_json),media=await validateMedia(env,draft);
-      return html(renderContent(draft,{kind:row.kind,slug:row.slug,origin:url.origin,publishedAt:row.published_at,media,contentId:row.id}));
+      return html(renderContent(draft,{kind:row.kind,slug:row.slug,origin:url.origin,publishedAt:row.published_at,media,contentId:row.id}),200,true);
     }
     const actor=await getActor(request,env);
     if(actor||!adminPath){const academy=await handleAcademy(request,env,actor);if(academy)return academy;}
