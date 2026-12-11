@@ -1,3 +1,5 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 # Arquivos estáticos no Netlify; rotas dinâmicas usam o backend existente.
 [build]
 command = "python3 build.py"
@@ -83,3 +85,185 @@ edge_functions = "netlify/edge-functions"
 [[edge_functions]]
   function = "bajaj-backend"
   path = "/pos-venda/revisoes/"
+
+# Exact secondary hosts only; query strings pass through automatically.
+
+[[redirects]]
+  from = "https://bajaj-interiorsp.com.br/*"
+  to = "https://bajajinteriorsp.com.br/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://bajaj-interiorsp.com.br/*"
+  to = "https://bajajinteriorsp.com.br/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.bajaj-interiorsp.com.br/*"
+  to = "https://bajajinteriorsp.com.br/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.bajaj-interiorsp.com.br/*"
+  to = "https://bajajinteriorsp.com.br/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://bajajriopreto.com.br/*"
+  to = "https://bajajinteriorsp.com.br/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://bajajriopreto.com.br/*"
+  to = "https://bajajinteriorsp.com.br/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.bajajriopreto.com.br/*"
+  to = "https://bajajinteriorsp.com.br/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.bajajriopreto.com.br/*"
+  to = "https://bajajinteriorsp.com.br/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://interiorspmotos.com.br/*"
+  to = "https://bajajinteriorsp.com.br/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://interiorspmotos.com.br/*"
+  to = "https://bajajinteriorsp.com.br/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.interiorspmotos.com.br/*"
+  to = "https://bajajinteriorsp.com.br/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.interiorspmotos.com.br/*"
+  to = "https://bajajinteriorsp.com.br/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://bajajinterior.com.br/*"
+  to = "https://bajajinteriorsp.com.br/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://bajajinterior.com.br/*"
+  to = "https://bajajinteriorsp.com.br/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.bajajinterior.com.br/*"
+  to = "https://bajajinteriorsp.com.br/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.bajajinterior.com.br/*"
+  to = "https://bajajinteriorsp.com.br/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://bajajprudente.com.br/*"
+  to = "https://bajajinteriorsp.com.br/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://bajajprudente.com.br/*"
+  to = "https://bajajinteriorsp.com.br/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.bajajprudente.com.br/*"
+  to = "https://bajajinteriorsp.com.br/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.bajajprudente.com.br/*"
+  to = "https://bajajinteriorsp.com.br/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://bajajbauru.com.br/*"
+  to = "https://bajajinteriorsp.com.br/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://bajajbauru.com.br/*"
+  to = "https://bajajinteriorsp.com.br/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.bajajbauru.com.br/*"
+  to = "https://bajajinteriorsp.com.br/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.bajajbauru.com.br/*"
+  to = "https://bajajinteriorsp.com.br/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://bajajaracatuba.com.br/*"
+  to = "https://bajajinteriorsp.com.br/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://bajajaracatuba.com.br/*"
+  to = "https://bajajinteriorsp.com.br/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.bajajaracatuba.com.br/*"
+  to = "https://bajajinteriorsp.com.br/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.bajajaracatuba.com.br/*"
+  to = "https://bajajinteriorsp.com.br/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://bajaj-interiorsp.netlify.app/*"
+  to = "https://bajajinteriorsp.com.br/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://bajaj-interiorsp.netlify.app/*"
+  to = "https://bajajinteriorsp.com.br/:splat"
+  status = 301
+  force = true

@@ -1,4 +1,5 @@
 import {BACKEND_ORIGIN,GATEWAY_KEY,allowedNetlifyOrigin,gatewayHeaders,gatewayUnavailable} from '../../lib/netlify-gateway.mjs';
+import {canonicalDomainRedirect} from '../../lib/netlify-domains.mjs';
 
 export const config={
  path:['/admin','/admin/*','/api/admin','/api/admin/*','/api/auth/*','/api/contact','/api/contact/*','/api/blog/*','/api/commerce/*','/pos-venda/revisoes','/pos-venda/revisoes/','/blog','/blog/*','/ofertas','/ofertas/*','/seminovas','/seminovas/*','/conteudos/*','/midia/*'],
@@ -6,6 +7,7 @@ export const config={
 };
 const isWrite=method=>!['GET','HEAD','OPTIONS'].includes(method);
 export async function proxyBackend(request,context,{secret,fetcher=fetch}={}){
+ const redirect=canonicalDomainRedirect(request);if(redirect)return redirect;
  const publicUrl=new URL(request.url);
  if(!allowedNetlifyOrigin(publicUrl.origin)||!secret)return gatewayUnavailable();
  // Valida no domínio público antes de encaminhar. O backend fará a mesma
@@ -27,4 +29,4 @@ export async function proxyBackend(request,context,{secret,fetcher=fetch}={}){
   return new Response(request.method==='HEAD'||[204,205,304].includes(upstream.status)?null:upstream.body,{status:upstream.status,statusText:upstream.statusText,headers:outgoing});
  }catch{return gatewayUnavailable(502);}
 }
-export default (request,context)=>proxyBackend(request,context,{secret:Netlify.env.get(GATEWAY_KEY)});
+export default (request,context)=>canonicalDomainRedirect(request)??proxyBackend(request,context,{secret:Netlify.env.get(GATEWAY_KEY)});

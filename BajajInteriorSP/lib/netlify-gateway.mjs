@@ -1,5 +1,6 @@
 // Contexto autenticado do gateway Netlify. A assinatura não autentica pessoas:
 // as sessões e permissões do CMS continuam obrigatórias no backend existente.
+import {PRIMARY_HOSTS} from './netlify-domains.mjs';
 export const GATEWAY_KEY='BAJAJ_NETLIFY_GATEWAY_SECRET';
 export const BACKEND_ORIGIN='https://bajaj-interiorsp.fredborrasca.chatgpt.site';
 const encoder=new TextEncoder();
@@ -8,7 +9,7 @@ const hex=data=>Array.from(new Uint8Array(data),b=>b.toString(16).padStart(2,'0'
 let cachedSecret,cachedKey;
 async function key(secret){if(cachedSecret!==secret){cachedKey=crypto.subtle.importKey('raw',encoder.encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign','verify']);cachedSecret=secret;}return cachedKey;}
 export function allowedNetlifyOrigin(value){
- try{const u=new URL(value);return value===u.origin&&u.protocol==='https:'&&(u.hostname==='bajaj-interiorsp.netlify.app'||/^[a-z0-9-]+--bajaj-interiorsp\.netlify\.app$/.test(u.hostname));}catch{return false;}
+ try{const u=new URL(value);return value===u.origin&&u.protocol==='https:'&&(PRIMARY_HOSTS.has(u.hostname)||u.hostname==='bajaj-interiorsp.netlify.app'||/^[a-z0-9-]+--bajaj-interiorsp\.netlify\.app$/.test(u.hostname));}catch{return false;}
 }
 const message=(request,time,origin,ip)=>{const u=new URL(request.url);return ['bajaj-netlify-v1',time,request.method,u.pathname+u.search,origin,ip].join('\n');};
 const unavailable=(status=503)=>new Response(JSON.stringify({error:'A conexão com o sistema está temporariamente indisponível. Tente novamente.'}),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});

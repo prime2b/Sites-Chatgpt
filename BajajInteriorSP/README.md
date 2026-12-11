@@ -1,5 +1,11 @@
 # Bajaj InteriorSP
 
+## Domínio principal e redirecionamentos — 11/12/2026
+
+O destino dos domínios secundários é `https://bajajinteriorsp.com.br`. As 30 regras em `netlify.toml` cobrem HTTP/HTTPS, apex/www dos sete domínios informados e o subdomínio Netlify, com `301`, `force = true`, `/:splat` e repasse automático da consulta. `lib/netlify-domains.mjs` mantém a lista exata de hosts; `bajaj-backend` redireciona antes de consultar o segredo, validar a origem ou encaminhar requisições. Os dois hosts principais e os URLs de preview não são redirecionados por essa regra.
+
+O gateway assinado aceita os hosts principais tanto no Netlify quanto no backend Sites. Publicar primeiro o backend, depois o Netlify. A configuração de build, as rotas dinâmicas e a função agendada de revisão permanecem preservadas. Os aliases precisam estar associados ao projeto, com DNS e certificado válidos para servir o 301 em HTTPS. Testes de redirecionamento e gateway: `node --test tests/netlify-redirects.test.mjs tests/netlify-gateway.test.mjs`.
+
 ## Central online de documentação e treinamento — 03/11/2026
 
 Disponível pelo painel em `/admin/ajuda/` e `/admin/treinamento/`, com login próprio existente, busca, documentação operacional, 12 aulas, 32 perguntas, progresso por pessoa/versão, correção no servidor e apresentação no navegador. O espaço do multiplicador tem roteiro, gabaritos e observações de prática. Permissões de acompanhamento e manutenção da central são independentes de Contatos. A referência técnica permanece administrativa.

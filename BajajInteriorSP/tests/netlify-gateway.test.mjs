@@ -5,7 +5,7 @@ import {acceptNetlifyGateway,gatewayHeaders,allowedNetlifyOrigin,BACKEND_ORIGIN}
 import {handleCMS} from '../lib/cms-server.mjs';
 import {digest} from '../lib/cms-auth.mjs';
 import {fixture} from './helpers/cms-fixture.mjs';
-const origin='https://bajaj-interiorsp.netlify.app',secret='isolated-gateway-test-secret-not-production';
+const origin='https://bajajinteriorsp.com.br',secret='isolated-gateway-test-secret-not-production';
 const context={ip:'203.0.113.9'};
 function request(path,{method='GET',body,cookie,headers={}}={}){return new Request(origin+path,{method,headers:{...(body?{Origin:origin,'Content-Type':'application/json'}:{}),...(cookie?{Cookie:cookie}:{}),...headers},...(body?{body:JSON.stringify(body)}:{})});}
 
